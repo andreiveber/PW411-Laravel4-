@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\MovieStoreRequest;
 use App\Models\Actor;
 use App\Models\Movie;
 use App\Repositories\Movie\MovieRepository;
 use Illuminate\Http\Request;
+use App\Rules\RussianTitle;
 
 class MovieController extends Controller
 {
@@ -19,64 +19,69 @@ class MovieController extends Controller
 
     public function index()
     {
-        // $movies type = Collection
         $movies = Movie::query()->paginate(20);
-
-        return view('admin.movies.index',
-            [
-                'movies' => $movies
-            ]);
+        return view('admin.movies.index', compact('movies'));
     }
 
     public function create()
     {
         $actors = Actor::query()
-            ->select([
-                'id',
-                'first_name',
-                'last_name',
-                'surname'
-            ])->get();
+            ->select(['id', 'first_name', 'last_name', 'surname'])
+            ->get();
 
-        return view('admin.movies.create', [
-            'actors' => $actors
-        ]);
+        return view('admin.movies.create', compact('actors'));
     }
 
-    public function store(MovieStoreRequest $movieStoreRequest)
+    public function store(Request $request)
     {
-        return redirect()->route('admin.movies.show',
-            $this->movieRepository->store($movieStoreRequest)
-        );
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255', new RussianTitle],
+            'description' => 'nullable|string',
+            'start_age' => 'nullable|integer|min:0|max:18',
+            'time' => 'nullable|integer|min:1',
+            'issue' => 'nullable|integer|min:1900|max:' . date('Y'),
+            'cover' => 'nullable|string',
+            'genre_id' => 'nullable|exists:genres,id',
+            'actors' => 'nullable|array',
+            'actors.*' => 'exists:actors,id',
+        ]);
+
+        $movie = $this->movieRepository->store($validated);
+        return redirect()->route('admin.movies.show', $movie)->with('success', 'Фильм создан.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Movie $movie)
     {
-        return view('admin.movies.show', [
-            'movie' => $movie
-        ]);
+        return view('admin.movies.show', compact('movie'));
     }
 
     public function edit(Movie $movie)
     {
         $actors = Actor::query()->get();
+        return view('admin.movies.edit', compact('movie', 'actors'));
+    }
 
-        return view('admin.movies.edit', [
-            'movie' => $movie,
-            'actors' => $actors
+    public function update(Request $request, Movie $movie)
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255', new RussianTitle],
+            'description' => 'nullable|string',
+            'start_age' => 'nullable|integer|min:0|max:18',
+            'time' => 'nullable|integer|min:1',
+            'issue' => 'nullable|integer|min:1900|max:' . date('Y'),
+            'cover' => 'nullable|string',
+            'genre_id' => 'nullable|exists:genres,id',
+            'actors' => 'nullable|array',
+            'actors.*' => 'exists:actors,id',
         ]);
+
+        $this->movieRepository->update($movie, $validated);
+        return redirect()->route('admin.movies.show', $movie)->with('success', 'Фильм обновлён.');
     }
 
-    public function update(Request $request, string $id)
+    public function destroy(Movie $movie)
     {
-        //
-    }
-
-    public function destroy(string $id)
-    {
-        //
+        $this->movieRepository->delete($movie);
+        return redirect()->route('admin.movies.index')->with('success', 'Фильм удалён.');
     }
 }

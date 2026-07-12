@@ -35,5 +35,4 @@ Route::prefix('genres')->name('genres.')->group(function () {
     Route::delete('{genre}', [GenreController::class, 'destroy'])->name('destroy')->middleware(IsAdminMiddleware::class);
 });
 
-
 require __DIR__ . '/auth.php';

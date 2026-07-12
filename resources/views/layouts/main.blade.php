@@ -12,8 +12,9 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+   {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
     @stack('styles')
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
 <div id="app" class="min-h-screen flex flex-col bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
