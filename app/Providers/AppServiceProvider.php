@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Interfaces\MovieRepositoryInterface;
 use App\Repositories\MovieRepository;
+use App\Models\Genre;
+use App\Observers\GenreObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,6 +24,6 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        Genre::observe(GenreObserver::class);
     }
 }

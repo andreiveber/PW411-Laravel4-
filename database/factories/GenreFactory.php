@@ -23,6 +23,9 @@ class GenreFactory extends Factory
             'name' => $name,
             'slug' => Str::slug($name),
             'description' => $this->faker->text(),
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
         ];
     }
 }

@@ -14,7 +14,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('movies', MovieController::class);
 });
 
-
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -34,5 +33,13 @@ Route::prefix('genres')->name('genres.')->group(function () {
     Route::get('{genre}/edit', [GenreController::class, 'edit'])->name('edit')->middleware(IsAdminMiddleware::class);
     Route::delete('{genre}', [GenreController::class, 'destroy'])->name('destroy')->middleware(IsAdminMiddleware::class);
 });
+
+Route::get('/language/{locale}', function ($locale) {
+    if (in_array($locale, ['ru', 'en'])) {
+        session(['locale' => $locale]);
+        app()->setLocale($locale);
+    }
+    return redirect()->back();
+})->name('language.switch');
 
 require __DIR__ . '/auth.php';
