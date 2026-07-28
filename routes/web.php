@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\IsAdminMiddleware;
 use Illuminate\Support\Facades\Route;
+use App\Jobs\SendTestEmail;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -41,5 +42,10 @@ Route::get('/language/{locale}', function ($locale) {
     }
     return redirect()->back();
 })->name('language.switch');
+
+Route::get('/test-queue-mail', function () {
+    SendTestEmail::dispatch();
+    return 'Задача поставлена в очередь!';
+});
 
 require __DIR__ . '/auth.php';
