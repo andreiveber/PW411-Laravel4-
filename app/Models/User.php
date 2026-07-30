@@ -32,10 +32,10 @@ class User extends Authenticatable implements MustVerifyEmail, JWTSubject
         ];
     }
 
-    public function isAdmin(): bool
+    /*public function isAdmin(): bool
     {
         return $this->role == 'admin';
-    }
+    }*/
 
     public function getJWTIdentifier()
     {
@@ -45,5 +45,10 @@ class User extends Authenticatable implements MustVerifyEmail, JWTSubject
     public function getJWTCustomClaims()
     {
         return [];
+    }
+
+    public function isAdmin(): bool
+    {
+        return (bool) $this->is_admin;
     }
 }

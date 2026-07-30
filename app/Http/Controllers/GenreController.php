@@ -65,6 +65,12 @@ class GenreController extends Controller
 
     public function update(Genre $genre, Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'is_active' => 'boolean',
+        ]);
+
         $genre->update([
             'name' => $request->name,
             'description' => $request->description,
