@@ -15,7 +15,7 @@ class CommentFactory extends Factory
     {
         return [
             'comment' => $this->faker->text(50),
-            'user_id' => User::query()->get()->random()->id
+            'user_id' => User::factory(),
         ];
     }
 }

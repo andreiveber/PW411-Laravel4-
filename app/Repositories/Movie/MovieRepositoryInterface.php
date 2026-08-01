@@ -12,7 +12,7 @@ interface MovieRepositoryInterface
 {
     public function index(): AnonymousResourceCollection;
     public function show(Movie $movie): Movie;
-    public function update(MovieUpdateRequest $movieUpdateRequest, Movie $movie): Movie;
+    public function update($id, array $data);
     public function store(MovieStoreRequest $movieStoreRequest): Movie;
-    public function destroy(Movie $movie): JsonResponse;
+    public function delete($id);
 }

@@ -35,4 +35,15 @@ class MovieRepository implements MovieRepositoryInterface
         $movie->delete();
         return $movie;
     }
+
+    public function updateModel(Movie $movie, array $data): Movie
+    {
+        $movie->update($data);
+        return $movie;
+    }
+
+    public function deleteModel(Movie $movie): bool
+    {
+        return $movie->delete();
+    }
 }

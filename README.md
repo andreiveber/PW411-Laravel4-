@@ -7,10 +7,13 @@
 1. Написать **Feature-тест** для обновления жанра (`GenreUpdateTest`).
 2. Написать **Feature-тест** для удаления жанра (`GenreDeleteTest`).
 3. Подготовить конспект о типах тестирования: PHPUnit, Feature, End‑to‑End, браузерное тестирование (Laravel Dusk).
+4. Написать **API-эндпоинты** для обновления и удаления фильмов, а также покрыть их тестами.
 
 ## Выполненные тесты
 
 ![](public/screenshot1.png)
+
+![](public/screenshot2.png)
 
 ### 1. `GenreUpdateTest`
 - **`admin_can_update_genre`** – администратор может обновить жанр.
@@ -21,6 +24,12 @@
 - **`admin_can_delete_genre_without_movies`** – администратор удаляет жанр без фильмов.
 - **`deleting_genre_cascades_to_movies_and_detaches_actors`** – удаление жанра каскадно удаляет фильмы (`forceDelete`) и открепляет связи с актёрами (`detach`).
 - **`non_admin_cannot_delete_genre`** – обычный пользователь получает 403.
+
+### 3. `MovieDeleteTest`
+**`MovieDeleteTest`** – проверка удаления фильма (успех, доступ без авторизации).
+
+### 4. `MovieUpdateTest`
+**`MovieUpdateTest`** – проверка обновления фильма (успех, ошибки валидации, доступ без авторизации).
 
 ## Конспект: типы тестирования в Laravel
 

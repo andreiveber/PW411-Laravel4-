@@ -17,7 +17,8 @@ class MovieResource extends JsonResource
             'issue' => $this->issue,
             'time' => $this->time,
             'cover' => $this->cover,
-            'actors' => $this->actors
+            'actors' => $this->actors->count() ? $this->actors : [],
+            'title' => $this->title
         ];
     }
 }

@@ -57,13 +57,16 @@ class MovieRepository implements MovieRepositoryInterface
         ]);
     }
 
-    public function update(MovieUpdateRequest $movieUpdateRequest, Movie $movie): Movie
+    public function update($id, array $data)
     {
-        // TODO: Implement update() method.
+        $movie = Movie::findOrFail($id);
+        $movie->update($data);
+        return $movie;
     }
 
-    public function destroy(Movie $movie): JsonResponse
+    public function delete($id): bool
     {
-        // TODO: Implement destroy() method.
+        $movie = Movie::findOrFail($id);
+        return $movie->delete();
     }
 }
